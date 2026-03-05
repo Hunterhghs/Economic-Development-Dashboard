@@ -58,6 +58,11 @@
             'icon-infra-invest': ICONS.constructionSmall,
             'icon-internet': ICONS.wifiSmall,
             'icon-transport': ICONS.trainSmall,
+            'icon-logistics': ICONS.shipSmall,
+            // GDP & Trade extra
+            'icon-gdp-percapita': ICONS.dollarCircle,
+            // Demographics extra
+            'icon-life-exp': ICONS.usersSmall,
             // Energy chart cards
             'icon-energy-mix': ICONS.bolt,
             'icon-emissions': ICONS.factory,
@@ -680,12 +685,116 @@
         });
     }
 
+    // GDP & TRADE: GDP per Capita Bar
+    function buildGdpPerCapitaChart() {
+        const ctx = document.getElementById('chart-gdp-percapita').getContext('2d');
+        const d = DATA.gdpTrade.gdpPerCapita;
+        chartInstances['gdp-percapita'] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: d.labels,
+                datasets: [{
+                    label: 'GDP per Capita ($K)',
+                    data: d.data,
+                    backgroundColor: d.colors.map(c => hexToRgba(c, 0.7)),
+                    borderColor: d.colors,
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    borderSkipped: false,
+                    maxBarThickness: 32
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(51,65,85,0.15)' },
+                        ticks: { callback: v => '$' + v + 'K' }
+                    },
+                    x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 25 } }
+                }
+            }
+        });
+    }
+
+    // DEMOGRAPHICS: Life Expectancy Bar
+    function buildLifeExpectancyChart() {
+        const ctx = document.getElementById('chart-life-expectancy').getContext('2d');
+        const d = DATA.demographics.lifeExpectancy;
+        chartInstances['life-expectancy'] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: d.labels,
+                datasets: [{
+                    label: 'Life Expectancy (years)',
+                    data: d.data,
+                    backgroundColor: d.colors.map(c => hexToRgba(c, 0.7)),
+                    borderColor: d.colors,
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    borderSkipped: false,
+                    maxBarThickness: 32
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(51,65,85,0.15)' },
+                        ticks: { callback: v => v + ' yrs' },
+                        min: 50
+                    },
+                    x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 25 } }
+                }
+            }
+        });
+    }
+
+    // INFRASTRUCTURE: Logistics Performance Index Bar
+    function buildLogisticsChart() {
+        const ctx = document.getElementById('chart-logistics').getContext('2d');
+        const d = DATA.infrastructure.logisticsIndex;
+        chartInstances['logistics'] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: d.labels,
+                datasets: [{
+                    label: 'LPI Score',
+                    data: d.data,
+                    backgroundColor: d.colors.map(c => hexToRgba(c, 0.7)),
+                    borderColor: d.colors,
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    borderSkipped: false,
+                    maxBarThickness: 32
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(51,65,85,0.15)' },
+                        min: 3,
+                        max: 4.5
+                    },
+                    x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 25 } }
+                }
+            }
+        });
+    }
+
     // ─── CHART INITIALIZATION MAP ───────────────────────────────
     const chartBuilders = {
         'overview': [buildGdpGrowthChart, buildRegionGdpChart],
-        'gdp-trade': [buildTopEconomiesChart, buildTradeBalanceChart, buildGdpRegionGrowthChart],
-        'demographics': [buildPopulationChart, buildUrbanizationChart, buildHdiRadarChart],
-        'infrastructure': [buildInfraInvestChart, buildInternetChart, buildTransportRadarChart],
+        'gdp-trade': [buildTopEconomiesChart, buildTradeBalanceChart, buildGdpRegionGrowthChart, buildGdpPerCapitaChart],
+        'demographics': [buildPopulationChart, buildUrbanizationChart, buildHdiRadarChart, buildLifeExpectancyChart],
+        'infrastructure': [buildInfraInvestChart, buildInternetChart, buildTransportRadarChart, buildLogisticsChart],
         'energy': [buildEnergyMixChart, buildEmissionsChart, buildRenewablesChart],
         'emerging': [buildEmergingGdpChart, buildEmergingFdiChart]
     };

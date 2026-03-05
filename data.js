@@ -47,6 +47,11 @@ const DATA = {
       labels: ['North America', 'Europe', 'East Asia', 'South Asia', 'Middle East', 'Sub-Saharan Africa', 'Latin America', 'Central Asia'],
       data: [2.5, 0.9, 4.8, 6.2, 2.0, 3.8, 2.3, 4.5],
       colors: ['#ef4444', '#06b6d4', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#f97316', '#14b8a6']
+    },
+    gdpPerCapita: {
+      labels: ['Luxembourg', 'Singapore', 'Ireland', 'Qatar', 'Switzerland', 'Norway', 'USA', 'Denmark', 'Australia', 'Netherlands'],
+      data: [126, 88, 85, 83, 82, 78, 76, 68, 65, 63],
+      colors: ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#f97316', '#14b8a6', '#3b82f6', '#a855f7']
     }
   },
 
@@ -76,6 +81,11 @@ const DATA = {
         { label: 'South Asia', data: [0.70, 0.55, 0.48, 0.52, 0.45], color: '#ef4444' },
         { label: 'Sub-Saharan Africa', data: [0.58, 0.42, 0.30, 0.45, 0.28], color: '#8b5cf6' }
       ]
+    },
+    lifeExpectancy: {
+      labels: ['North America', 'Europe', 'East Asia', 'Latin America', 'Middle East', 'Southeast Asia', 'South Asia', 'Sub-Saharan Africa'],
+      data: [79.1, 78.6, 77.8, 75.4, 74.2, 71.8, 69.5, 61.2],
+      colors: ['#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#f97316', '#ef4444', '#14b8a6']
     }
   },
 
@@ -100,6 +110,11 @@ const DATA = {
         { label: 'Emerging', data: [62, 55, 48, 65, 58], color: '#f59e0b' },
         { label: 'Developing', data: [38, 30, 22, 35, 32], color: '#ef4444' }
       ]
+    },
+    logisticsIndex: {
+      labels: ['Germany', 'Singapore', 'Netherlands', 'Japan', 'Sweden', 'USA', 'UK', 'UAE', 'China', 'South Korea'],
+      data: [4.20, 4.14, 4.02, 3.97, 3.92, 3.89, 3.85, 3.79, 3.75, 3.68],
+      colors: ['#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#f97316', '#ec4899', '#14b8a6', '#3b82f6', '#a855f7']
     }
   },
 
