@@ -32,7 +32,7 @@
     <section id="sheet-overview" class="sheet-panel active">
       <div class="section-title">Key Performance Indicators</div>
       <div id="kpi-grid" class="grid-kpi"></div>
-      <div class="grid-2">
+      <div class="grid-2 row-top">
         <div class="card">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-gdp-growth"></span> Global GDP Growth Rate (%)</div>
@@ -52,13 +52,13 @@
 
     <!-- ── SHEET 2: GDP & TRADE ───────────────────────────────── -->
     <section id="sheet-gdp-trade" class="sheet-panel">
-      <div class="grid-2">
+      <div class="grid-2 row-top">
         <div class="card">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-top-economies"></span> Top 20 Economies by GDP</div>
             <div class="card-subtitle">Trillions USD · 2024</div>
           </div>
-          <div class="chart-container tall"><canvas id="chart-top-economies"></canvas></div>
+          <div class="chart-container"><canvas id="chart-top-economies"></canvas></div>
         </div>
         <div class="card">
           <div class="card-header">
@@ -66,23 +66,23 @@
             </div>
             <div class="card-subtitle">Trillions USD · 2024</div>
           </div>
-          <div class="chart-container tall"><canvas id="chart-trade-balance"></canvas></div>
+          <div class="chart-container"><canvas id="chart-trade-balance"></canvas></div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:20px;">
+      <div class="grid-2 row-bottom">
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-gdp-region"></span> GDP Growth by Region</div>
             <div class="card-subtitle">Annual % · 2024</div>
           </div>
-          <div class="chart-container short"><canvas id="chart-gdp-region-growth"></canvas></div>
+          <div class="chart-container"><canvas id="chart-gdp-region-growth"></canvas></div>
         </div>
       </div>
     </section>
 
     <!-- ── SHEET 3: DEMOGRAPHICS ──────────────────────────────── -->
     <section id="sheet-demographics" class="sheet-panel">
-      <div class="grid-2">
+      <div class="grid-2 row-top">
         <div class="card">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-population"></span> Population Trends by Continent</div>
@@ -98,28 +98,28 @@
           <div class="chart-container"><canvas id="chart-urbanization"></canvas></div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:20px;">
+      <div class="grid-2 row-bottom">
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-hdi"></span> Human Development Index — Radar Comparison
             </div>
             <div class="card-subtitle">Normalized 0–1 Scale · 2024</div>
           </div>
-          <div class="chart-container" style="max-width:600px;margin:0 auto;"><canvas id="chart-hdi"></canvas></div>
+          <div class="chart-container" style="max-width:500px;margin:0 auto;"><canvas id="chart-hdi"></canvas></div>
         </div>
       </div>
     </section>
 
     <!-- ── SHEET 4: INFRASTRUCTURE ────────────────────────────── -->
     <section id="sheet-infrastructure" class="sheet-panel">
-      <div class="grid-2">
+      <div class="grid-2 row-top">
         <div class="card">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-infra-invest"></span> Infrastructure Investment by
               Country</div>
             <div class="card-subtitle">Billions USD · 2024</div>
           </div>
-          <div class="chart-container tall"><canvas id="chart-infra-invest"></canvas></div>
+          <div class="chart-container"><canvas id="chart-infra-invest"></canvas></div>
         </div>
         <div class="card">
           <div class="card-header">
@@ -129,13 +129,13 @@
           <div class="chart-container"><canvas id="chart-internet"></canvas></div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:20px;">
+      <div class="grid-2 row-bottom">
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-transport"></span> Transport Quality Index — Radar</div>
             <div class="card-subtitle">Score 0–100 · 2024</div>
           </div>
-          <div class="chart-container" style="max-width:600px;margin:0 auto;"><canvas id="chart-transport"></canvas>
+          <div class="chart-container" style="max-width:500px;margin:0 auto;"><canvas id="chart-transport"></canvas>
           </div>
         </div>
       </div>
@@ -143,7 +143,7 @@
 
     <!-- ── SHEET 5: ENERGY & CLIMATE ──────────────────────────── -->
     <section id="sheet-energy" class="sheet-panel">
-      <div class="grid-2">
+      <div class="grid-2 row-top">
         <div class="card">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-energy-mix"></span> Global Energy Mix</div>
@@ -159,19 +159,42 @@
           <div class="chart-container"><canvas id="chart-emissions"></canvas></div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:20px;">
+      <div class="grid-2 row-bottom">
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-header">
             <div class="card-title"><span class="icon" id="icon-renewables"></span> Renewable Energy Adoption by Country
             </div>
             <div class="card-subtitle">% of Total Energy · 2024</div>
           </div>
-          <div class="chart-container tall"><canvas id="chart-renewables"></canvas></div>
+          <div class="chart-container"><canvas id="chart-renewables"></canvas></div>
         </div>
       </div>
     </section>
 
-    <!-- ── SHEET 6: ABOUT ─────────────────────────────────────── -->
+    <!-- ── SHEET 6: EMERGING ECONOMIES ─────────────────────────── -->
+    <section id="sheet-emerging" class="sheet-panel">
+      <div class="section-title">Emerging Market Indicators</div>
+      <div id="emerging-kpi-grid" class="grid-kpi"></div>
+      <div class="grid-2 row-top">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="icon" id="icon-emerging-gdp"></span> GDP Growth — Emerging Markets
+            </div>
+            <div class="card-subtitle">Annual % · 2015 — 2024</div>
+          </div>
+          <div class="chart-container"><canvas id="chart-emerging-gdp"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="icon" id="icon-emerging-fdi"></span> FDI Inflows by Country</div>
+            <div class="card-subtitle">Billions USD · 2024</div>
+          </div>
+          <div class="chart-container"><canvas id="chart-emerging-fdi"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SHEET 7: ABOUT ─────────────────────────────────────── -->
     <section id="sheet-about" class="sheet-panel">
       <div class="about-grid">
         <div class="card about-section">
@@ -182,7 +205,7 @@
             global development metrics in an intuitive visual format.</p>
           <div class="stat-highlight">
             <div class="stat-box">
-              <div class="stat-val">6</div>
+              <div class="stat-val">7</div>
               <div class="stat-lbl">Data Sheets</div>
             </div>
             <div class="stat-box">
@@ -190,7 +213,7 @@
               <div class="stat-lbl">Countries</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val">12</div>
+              <div class="stat-val">14</div>
               <div class="stat-lbl">Visualizations</div>
             </div>
           </div>
@@ -255,6 +278,10 @@
     <button class="tab-btn" data-sheet="energy" id="tab-energy">
       <span class="tab-icon" id="tab-icon-energy"></span>
       <span class="tab-label">Energy & Climate</span>
+    </button>
+    <button class="tab-btn" data-sheet="emerging" id="tab-emerging">
+      <span class="tab-icon" id="tab-icon-emerging"></span>
+      <span class="tab-label">Emerging</span>
     </button>
     <button class="tab-btn" data-sheet="about" id="tab-about">
       <span class="tab-icon" id="tab-icon-about"></span>

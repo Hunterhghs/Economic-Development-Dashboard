@@ -127,5 +127,33 @@ const DATA = {
         35, 32, 30, 28, 26, 22, 18, 15, 12, 14],
       color: '#10b981'
     }
+  },
+
+  // ─── EMERGING ECONOMIES TAB ────────────────────────────────
+  emerging: {
+    kpis: [
+      { label: 'Emerging GDP', value: '$43.8T', change: '+4.2%', icon: 'trendingUp', trend: 'up' },
+      { label: 'EM Population', value: '6.6B', change: '+1.1%', icon: 'users', trend: 'up' },
+      { label: 'FDI to EM', value: '$916B', change: '+5.8%', icon: 'dollarCircle', trend: 'up' },
+      { label: 'Avg. Inflation', value: '6.4%', change: '-1.2%', icon: 'barChart', trend: 'down' },
+      { label: 'Debt-to-GDP', value: '56%', change: '+2.4%', icon: 'ship', trend: 'up' },
+      { label: 'EM Trade', value: '$18.2T', change: '+3.9%', icon: 'hardHat', trend: 'up' }
+    ],
+    gdpGrowth: {
+      labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+      datasets: [
+        { label: 'India', data: [7.4, 8.3, 6.8, 6.5, 3.9, -6.6, 8.7, 7.2, 7.8, 6.8], color: '#f59e0b' },
+        { label: 'China', data: [7.0, 6.8, 6.9, 6.7, 6.0, 2.2, 8.4, 3.0, 5.2, 4.6], color: '#ef4444' },
+        { label: 'Brazil', data: [-3.5, -3.3, 1.3, 1.8, 1.2, -3.9, 5.0, 2.9, 3.1, 2.9], color: '#10b981' },
+        { label: 'Indonesia', data: [4.9, 5.0, 5.1, 5.2, 5.0, -2.1, 3.7, 5.3, 5.1, 5.0], color: '#06b6d4' },
+        { label: 'Vietnam', data: [6.7, 6.2, 6.8, 7.1, 7.0, 2.9, 2.6, 8.0, 5.1, 6.5], color: '#8b5cf6' }
+      ]
+    },
+    fdiInflows: {
+      labels: ['China', 'India', 'Brazil', 'Mexico', 'Indonesia', 'Vietnam', 'Thailand', 'Poland', 'Turkey', 'Malaysia',
+        'Philippines', 'South Africa', 'Colombia', 'Chile', 'Nigeria'],
+      data: [189, 85, 72, 38, 34, 31, 26, 24, 21, 18, 16, 14, 12, 10, 8],
+      color: '#f59e0b'
+    }
   }
 };

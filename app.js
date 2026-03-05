@@ -67,12 +67,16 @@
             'icon-about-sources': ICONS.bookOpen,
             'icon-about-methodology': ICONS.cog,
             'icon-about-tech': ICONS.wrench,
+            // Emerging economies chart cards
+            'icon-emerging-gdp': ICONS.lineChart,
+            'icon-emerging-fdi': ICONS.trendingUp,
             // Tab bar icons
             'tab-icon-overview': ICONS.tabOverview,
             'tab-icon-gdp': ICONS.tabGdp,
             'tab-icon-demographics': ICONS.tabDemographics,
             'tab-icon-infra': ICONS.tabInfra,
             'tab-icon-energy': ICONS.tabEnergy,
+            'tab-icon-emerging': ICONS.tabGdp,
             'tab-icon-about': ICONS.tabAbout
         };
         Object.entries(iconMap).forEach(([id, svg]) => {
@@ -604,13 +608,86 @@
         });
     }
 
+    // EMERGING: GDP Growth Line
+    function buildEmergingGdpChart() {
+        const ctx = document.getElementById('chart-emerging-gdp').getContext('2d');
+        const d = DATA.emerging.gdpGrowth;
+        chartInstances['emerging-gdp'] = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: d.labels,
+                datasets: d.datasets.map(ds => ({
+                    label: ds.label,
+                    data: ds.data,
+                    borderColor: ds.color,
+                    backgroundColor: hexToRgba(ds.color, 0.06),
+                    borderWidth: 2.5,
+                    pointRadius: 3,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: ds.color,
+                    pointBorderColor: '#0c1222',
+                    pointBorderWidth: 2,
+                    tension: 0.35,
+                    fill: true
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { intersect: false, mode: 'index' },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(51,65,85,0.15)' },
+                        ticks: { callback: v => v + '%' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    // EMERGING: FDI Inflows Horizontal Bar
+    function buildEmergingFdiChart() {
+        const ctx = document.getElementById('chart-emerging-fdi').getContext('2d');
+        const d = DATA.emerging.fdiInflows;
+        chartInstances['emerging-fdi'] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: d.labels,
+                datasets: [{
+                    label: 'FDI (Billions USD)',
+                    data: d.data,
+                    backgroundColor: d.labels.map((_, i) => hexToRgba('#f59e0b', 0.5 + (0.5 * (1 - i / d.labels.length)))),
+                    borderColor: '#f59e0b',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(51,65,85,0.15)' },
+                        ticks: { callback: v => '$' + v + 'B' }
+                    },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
     // ─── CHART INITIALIZATION MAP ───────────────────────────────
     const chartBuilders = {
         'overview': [buildGdpGrowthChart, buildRegionGdpChart],
         'gdp-trade': [buildTopEconomiesChart, buildTradeBalanceChart, buildGdpRegionGrowthChart],
         'demographics': [buildPopulationChart, buildUrbanizationChart, buildHdiRadarChart],
         'infrastructure': [buildInfraInvestChart, buildInternetChart, buildTransportRadarChart],
-        'energy': [buildEnergyMixChart, buildEmissionsChart, buildRenewablesChart]
+        'energy': [buildEnergyMixChart, buildEmissionsChart, buildRenewablesChart],
+        'emerging': [buildEmergingGdpChart, buildEmergingFdiChart]
     };
 
     const initializedSheets = new Set();
@@ -647,9 +724,26 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.sheet));
     });
 
+    // ─── EMERGING KPI CARDS ──────────────────────────────────
+    function renderEmergingKPIs() {
+        const grid = document.getElementById('emerging-kpi-grid');
+        if (!grid) return;
+        grid.innerHTML = DATA.emerging.kpis.map(kpi => `
+      <div class="kpi-card">
+        <div class="kpi-icon">${ICONS[kpi.icon] || ''}</div>
+        <div class="kpi-value">${kpi.value}</div>
+        <div class="kpi-label">${kpi.label}</div>
+        <span class="kpi-change ${kpi.change.startsWith('-') ? 'down' : 'up'}">
+          ${kpi.change.startsWith('-') ? '▼' : '▲'} ${kpi.change}
+        </span>
+      </div>
+    `).join('');
+    }
+
     // ─── INIT ──────────────────────────────────────────────────
     injectIcons();
     renderKPIs();
+    renderEmergingKPIs();
     initSheetCharts('overview');
 
 })();
